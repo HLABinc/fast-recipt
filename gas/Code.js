@@ -332,7 +332,9 @@ function installSyncTrigger() {
 // フォームの構成(manifest)を Slack キャンバスに書き出す。AI はこれを読む。内容が変わったときだけ書く
 function refreshCanvas() {
   if (typeof SLACK_TOKEN === 'undefined' || typeof CANVAS_ID === 'undefined') return;
-  const md = '> このキャンバスはフォームから自動で更新されます。手で編集しないでください。\n\n' + toMarkdown(FormApp.openById(props().getProperty('FORM_ID')));
+  // 手順(gas/procedure.html。リポジトリで管理)とフォームの構成を 1 枚にまとめる
+  const md = HtmlService.createHtmlOutputFromFile('procedure').getContent().trim() + '\n\n---\n\n# フォームの構成\n\n'
+    + toMarkdown(FormApp.openById(props().getProperty('FORM_ID')));
   const hash = Utilities.base64Encode(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, md, Utilities.Charset.UTF_8));
   if (props().getProperty('CANVAS_HASH') === hash) return;
   const r = UrlFetchApp.fetch('https://slack.com/api/canvases.edit', {
