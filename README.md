@@ -1,6 +1,6 @@
 # fast-receipt
 
-経費申請 Google フォームを、レシート画像・Slack の文脈・最小限の質問で埋めるための手順書(`skill/`)。モデルは毎回 Slack キャンバス(フォームの今の質問・entry ID・選択肢・分岐先。GAS が自動更新)を読んで prefill URL を組み立て、ブラウザでレシートを添付する。送信はユーザーの確認後。
+経費申請 Google フォームを、レシート画像・Slack の文脈・最小限の質問で埋めるための手順書(`skill/`)。モデルは毎回 Slack キャンバス(フォームの今の質問・entry ID・選択肢・分岐先。GAS が自動更新)を読んで prefill URL を組み立て、ブラウザでレシートを添付する。
 
 - `gas/procedure.html`: AI 向けの手順の正本(Markdown)。GAS がフォームの構成と合わせて Slack キャンバスに書き出す
 - `skill/SKILL.md`: キャンバスを読みに行くだけの短い Skill(Claude 用)
